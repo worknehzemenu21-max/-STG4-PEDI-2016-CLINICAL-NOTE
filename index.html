@@ -111,6 +111,52 @@
     .selection-bar.visible { display: flex; }
     .selection-bar button { background: var(--accent); color: #fff; border: none; border-radius: 7px; padding: 0.38rem 0.75rem; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
     .selection-bar button.secondary { background: rgba(255,255,255,0.18); }
+    .official-footer-card {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px 14px;
+  margin-top: 22px;
+  text-align: center;
+}
+.official-copyright-line {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #334155;
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+.check-update-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #0d6efd;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(13, 110, 253, 0.22);
+}
+.check-update-btn:hover {
+  background: #0b5ed7;
+}
+.footer-secondary-link {
+  margin-top: 10px;
+}
+.about-modal-btn {
+  padding: 6px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #334155;
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
   </style>
 </head>
 <body>
@@ -210,14 +256,23 @@
       </div>
       <div id="mainContent"></div>
     </div>
-    <footer id="app-footer" style="text-align:center; padding:16px; font-size:13px; color:#555; border-top:1px solid #e5e7eb; margin-top:24px;">
-      <div>&copy; <span id="copyright-year">2026</span> Workneh Zemenu Addis. All rights reserved.</div>
-      <div style="margin-top:6px;">
-        <button type="button" onclick="openAboutModal()" style="padding:6px 12px; border:1px solid #cbd5e1; border-radius:6px; background:#f8fafc; cursor:pointer; font-size:12px;">
-          About, Source &amp; Copyright
-        </button>
-      </div>
-    </footer>
+    <footer id="app-footer" class="official-footer-card">
+  <div id="copyright-line" class="official-copyright-line">
+    &copy; <span id="copyright-year">2026</span> Workneh Zemenu Addis &mdash; All Rights Reserved | Official Build v94
+  </div>
+  <div>
+    <button type="button" id="checkUpdateBtn" class="check-update-btn" onclick="checkForOfficialUpdateManual()">
+      <span aria-hidden="true">&#x21bb;</span>
+      <span>Check for Official Update</span>
+    </button>
+  </div>
+  <div id="updateStatusText" style="margin-top:8px; font-size:0.8rem; font-weight:600; color:#0f4c81;"></div>
+  <div class="footer-secondary-link">
+    <button type="button" class="about-modal-btn" onclick="openAboutModal()">
+      About, Source &amp; Copyright
+    </button>
+  </div>
+</footer>
   </div>
   <div id="about-modal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.6); z-index:9999; align-items:center; justify-content:center; padding:16px;">
     <div style="background:#ffffff; color:#0f172a; max-width:540px; width:100%; border-radius:12px; padding:20px; box-shadow:0 12px 30px rgba(0,0,0,0.2); max-height:88vh; overflow-y:auto;">
